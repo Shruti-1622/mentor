@@ -11,7 +11,8 @@
   gap: 12px;
   overflow: hidden;
   padding: 40px 24px;
-  min-height: 300px;
+  aspect-ratio: 1740 / 500;
+  min-height: 320px;
 }
 
 /* row 1: background image */
@@ -94,7 +95,6 @@
 @media (width >= 900px) {
   .hero {
     padding: 64px;
-    min-height: 460px;
     gap: 16px;
   }
 
