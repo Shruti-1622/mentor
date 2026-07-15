@@ -42,7 +42,7 @@
 
 /* row 3: heading */
 .hero > div:nth-child(3) {
-  max-width: 620px;
+  max-width: 720px;
   font-family: var(--heading-font-family);
   color: var(--text-color);
 }
@@ -72,8 +72,20 @@
 
 /* row 5: meta line */
 .hero > div:nth-child(5) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 600;
   color: var(--text-color);
+}
+
+.hero > div:nth-child(5)::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background-color: currentcolor;
+  mask: url('../../icons/people.svg') center / contain no-repeat;
 }
 
 .hero > div:nth-child(5) p {
@@ -82,7 +94,7 @@
 
 /* row 6: description */
 .hero > div:nth-child(6) {
-  max-width: 560px;
+  max-width: 700px;
   color: var(--text-color);
 }
 
