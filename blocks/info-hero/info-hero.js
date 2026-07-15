@@ -17,14 +17,26 @@ function readSheetUrl(block) {
 }
 
 /**
- * Builds a responsive <picture> from a sheet row's image URL, the same
- * way EDS optimizes any other authored image.
+ * Builds media from a sheet row's image URL. EDS-hosted images (relative
+ * paths, or absolute URLs on this same origin) go through the normal
+ * optimization pipeline. External URLs are rendered as-is instead: EDS's
+ * optimization rewrites the query string to request specific widths/
+ * formats, which would strip any auth token or signed query params an
+ * external URL depends on (e.g. a protected asset link).
  * @param {string} src Image URL from the sheet
  * @param {string} alt Alt text
  * @returns {Element|null}
  */
 function buildMedia(src, alt) {
   if (!src) return null;
+  const isExternal = /^https?:\/\//i.test(src) && new URL(src).origin !== window.location.origin;
+  if (isExternal) {
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.alt = alt || '';
+    img.src = src;
+    return img;
+  }
   return createOptimizedPicture(src, alt || '', false, [{ width: '750' }]);
 }
 
