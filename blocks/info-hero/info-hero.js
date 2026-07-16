@@ -12,12 +12,19 @@ function loadIcon(name) {
 // fill in one object per card. meta items can include an icon name from /icons
 const CARDS = [
   {
-    eyebrow: 'Eyebrow text',
-    title: 'Card title',
-    badge: 'Badge',
-    meta: [{ text: 'Meta one' }, { text: 'Meta two', icon: 'people' }],
-    description: 'Card description text.',
-    image: 'https://picsum.photos/1200/800',
+    eyebrow: 'My Learning',
+    title: 'Cohort Configure and Manage Adobe Experience Platform',
+    badge: 'In Progress',
+    meta: [
+      { icon: 'cohort', text: 'Cohort' },
+      { icon: 'people', text: 'Professional' },
+      { text: '4 weeks' },
+    ],
+    description: 'Join a four-week cohort experience focused on building practical skills in '
+      + 'Adobe Journey Optimizer. Learn through live sessions, guided labs, and peer collaboration '
+      + 'as you progress from core concepts to creating and activating personalised, cross-channel '
+      + 'customer journeys.',
+    image: '/blocks/info-hero/image.png',
   },
 ];
 
