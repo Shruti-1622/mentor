@@ -1,57 +1,43 @@
+
+const heroData = {
+  eyebrow: 'My Learning',
+  title: 'Cohort Configure and Manage Adobe Experience Platform',
+  badge: 'In Progress',
+  description: 'Join a four-week cohort experience focused on building practical skills in Adobe Journey Optimizer. Learn through live sessions, guided labs, and peer collaboration as you progress from core concepts to creating and activating personalised, cross-channel customer journeys.',
+  image: 'image.png',
+  meta: [
+    { icon: '/icons/cohort.svg', label: 'Cohort' },
+    { icon: '/icons/people.svg', label: 'Professional' },
+    { label: '4 weeks' },
+  ],
+};
+
 export default function decorate(block) {
-  // 1. Authoring table se saari rows extract karein
-  const rows = [...block.children];
-
-  // Agar table load nahi hui toh execution yahi rok do
-  if (rows.length === 0) return;
-
-  // 2. Real Document Table se sara data dynamic extract karein
-  const eyebrowText = rows[0]?.textContent?.trim() || '';
-  const titleText = rows[1]?.textContent?.trim() || '';
-  const badgeText = rows[2]?.textContent?.trim() || '';
-  const descriptionText = rows[4]?.textContent?.trim() || '';
-  
-  // AEM Doc se directly true responsive picture structure uthana
-  const authoredPicture = rows[5]?.querySelector('picture');
-
-  // Block ke upar block container class lagana aur inner layout khali karna
-  block.classList.add('dynamic-hero');
   block.textContent = '';
 
-  // 3. Perfect Responsive Semantic Layout Rebuild
+  const meta = heroData.meta.map(({ icon, label }) => `
+    <li>
+      ${icon ? `<span class="icon"><img src="${icon}" alt=""></span>` : ''}
+      <span>${label}</span>
+    </li>
+  `).join('');
+
   block.innerHTML = `
-    <div class="dynamic-hero-bg"></div>
+    <div class="info-hero-bg"><img src="${heroData.image}" alt=""></div>
 
-    <div class="dynamic-hero-layout">
-      <div class="dynamic-hero-text">
-        <p class="dynamic-hero-eyebrow">${eyebrowText}</p>
+    <div class="info-hero-layout">
+      <div class="info-hero-text">
+        <div class="info-hero-eyebrow"><p>${heroData.eyebrow}</p></div>
 
-        <h2 class="dynamic-hero-title">
-          ${titleText}
-          <span class="dynamic-hero-badge">${badgeText}</span>
-        </h2>
+        <div class="info-hero-headline">
+          <div class="info-hero-title"><p>${heroData.title}</p></div>
+          <div class="info-hero-badge"><p>${heroData.badge}</p></div>
+        </div>
 
-        <ul class="dynamic-hero-meta">
-          <li>
-            <span class="hero-icon"><img src="/icons/cohort.svg" alt=""></span>
-            <span>Cohort</span>
-          </li>
-          <li>
-            <span class="hero-icon"><img src="/icons/people.svg" alt=""></span>
-            <span>Professional</span>
-          </li>
-          <li>
-            <span>4 Weeks</span>
-          </li>
-        </ul>
+        <div class="info-hero-meta"><ul>${meta}</ul></div>
 
-        <p class="dynamic-hero-description">${descriptionText}</p>
+        <div class="info-hero-description"><p>${heroData.description}</p></div>
       </div>
     </div>
   `;
-
-  // 4. Sabse Critical Step: Original responsive picture structure ko safely background frame mein push karna
-  if (authoredPicture) {
-    block.querySelector('.dynamic-hero-bg').append(authoredPicture.cloneNode(true));
-  }
 }
