@@ -1,38 +1,22 @@
 .dynamic-hero {
   --hero-ink: #131313;
-  --hero-badge-bg: #f393ff;
-  /* Modernized overlay: Uses a standard horizontal gradient for wide viewports */
-  --hero-scrim: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(255, 255, 255, 0.85) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-
+  --hero-badge-bg: #e66aff; /* Image ke standard pink match ke liye */
+  
   position: relative;
   overflow: hidden;
-  min-height: 420px;
+  min-height: 380px;
   color: var(--hero-ink);
   font-family: "Adobe Clean", adobe-clean, sans-serif;
   display: flex;
-  align-items: center; /* Vertically centers content if min-height expands */
+  align-items: center;
 }
 
 .dynamic-hero-bg {
   position: absolute;
   inset: 0;
-  z-index: 1; /* Keep background behind content but properly layered */
+  z-index: 1;
 }
 
-.dynamic-hero-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--hero-scrim);
-  z-index: 2;
-}
-
-.dynamic-hero-image,
 .dynamic-hero-bg img {
   width: 100%;
   height: 100%;
@@ -43,158 +27,123 @@
 
 .dynamic-hero-layout {
   position: relative;
-  z-index: 3; /* Places content safely above the background overlay */
+  z-index: 2;
   width: 100%;
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 60px 32px;
+  padding: 40px 32px;
 }
 
 .dynamic-hero-text {
-  max-width: 58%;
+  max-width: 60%;
 }
 
 .dynamic-hero-eyebrow {
-  margin: 0 0 24px;
-  font-size: 15px;
+  margin: 0 0 16px;
+  font-size: 14px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
 }
 
-.dynamic-hero-headline {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-}
-
+/* Image 2 style setup for Title and Inline Badge */
 .dynamic-hero-title {
-  flex: 1;
-  margin: 0;
-  font-family: Roboto, sans-serif;
-  font-size: clamp(2rem, 4vw, 2.8rem); /* Enhanced scaling fluid typography */
+  margin: 0 0 20px;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
+  display: block;
 }
 
 .dynamic-hero-badge {
-  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 8px 18px;
-  border-radius: 999px;
+  vertical-align: middle;
+  margin-left: 16px;
+  padding: 4px 14px;
+  border-radius: 12px;
   background: var(--hero-badge-bg);
-  font-size: 14px;
-  font-weight: 500;
+  color: #131313;
+  font-size: 13px;
+  font-weight: 600;
 }
 
+/* Meta List setup horizontally */
 .dynamic-hero-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  margin: 24px 0;
+  gap: 12px;
+  margin: 0 0 24px;
   padding: 0;
   list-style: none;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .dynamic-hero-meta li {
   display: flex;
   align-items: center;
-  gap: 8px;
 }
 
+/* Adds the separator dots directly between items */
 .dynamic-hero-meta li + li::before {
   content: "•";
-  margin-right: 8px;
-  opacity: 0.5;
+  margin: 0 12px;
+  opacity: 0.6;
+}
+
+.hero-icon {
+  display: inline-flex;
+  margin-right: 6px;
 }
 
 .hero-icon img {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   object-fit: contain;
 }
 
 .dynamic-hero-description {
-  max-width: 700px;
-  font-size: 16px;
-  line-height: 1.7;
-  opacity: 0.9;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 650px;
 }
 
-/* ---------- Tablets & Small Laptops ---------- */
+/* ---------- Responsive Breakpoints ---------- */
+
 @media (max-width: 992px) {
   .dynamic-hero-text {
-    max-width: 75%; /* Allows text more room as the screen shrinks */
+    max-width: 70%; /* Gives content slightly more layout breathing room */
   }
 }
 
-/* ---------- Mobile (Smartphones) ---------- */
 @media (max-width: 768px) {
   .dynamic-hero {
-    /* Changes gradient to vertical so text remains readable over a full-bleed image */
-    --hero-scrim: linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 1) 0%,
-      rgba(255, 255, 255, 0.85) 60%,
-      rgba(255, 255, 255, 0.4) 100%
-    );
-    min-height: auto; /* Allow content to dictate height on small screens */
+    min-height: auto;
   }
-
-  .dynamic-hero-layout {
-    padding: 48px 24px;
+  
+  /* White gradient standard fallback overlay overlay for text safety on mobile */
+  .dynamic-hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.95) 60%, rgba(255,255,255,0.7) 100%);
+    z-index: 1;
   }
-
+  
   .dynamic-hero-text {
-    width: 100%;
     max-width: 100%;
+    position: relative;
+    z-index: 2;
   }
-
-  .dynamic-hero-headline {
-    flex-direction: column-reverse; /* Places the badge neatly above or below title */
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .dynamic-hero-bg img {
-    object-position: center; 
-  }
-
-  .dynamic-hero-description {
-    font-size: 15px;
-  }
-}
-
-/* ---------- Small Mobile (Tight Screens) ---------- */
-@media (max-width: 480px) {
+  
   .dynamic-hero-layout {
-    padding: 32px 16px;
+    padding: 32px 20px;
   }
-
-  .dynamic-hero-eyebrow {
-    margin-bottom: 16px;
-    font-size: 13px;
-  }
-
-  .dynamic-hero-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  /* Removes bullet points cleanly since items are now stacked vertically */
-  .dynamic-hero-meta li + li::before {
-    display: none;
-  }
-
-  .dynamic-hero-description {
-    font-size: 14px;
-    line-height: 1.6;
+  
+  .dynamic-hero-badge {
+    margin-left: 8px;
+    margin-top: 4px;
   }
 }
